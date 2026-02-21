@@ -1,0 +1,285 @@
+---
+import '../styles/global.css';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Biscuit the Rabbit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-amber-50 text-stone-800 font-[Nunito,sans-serif]">
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full bg-amber-50/90 backdrop-blur-sm z-50 border-b border-amber-200">
+      <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+        <span class="font-[Fredoka,sans-serif] text-2xl font-bold text-amber-700 tracking-tight">
+          Biscuit
+        </span>
+        <div class="flex items-center gap-6 text-sm font-semibold text-stone-600">
+          <a href="#about" class="hover:text-amber-700 transition-colors">About</a>
+          <a href="#gallery" class="hover:text-amber-700 transition-colors">Gallery</a>
+          <button
+            id="night-toggle"
+            class="ml-2 w-10 h-10 rounded-full bg-amber-100 hover:bg-amber-200 flex items-center justify-center text-lg transition-colors border border-amber-200"
+            aria-label="Toggle night mode"
+          >
+            🌙
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center relative overflow-hidden pt-16">
+      <div class="hero-bg absolute inset-0 bg-gradient-to-br from-amber-100 via-amber-50 to-green-50"></div>
+
+      <!-- Decorative circles -->
+      <div class="hero-circle-1 absolute top-20 left-10 w-64 h-64 bg-amber-200/30 rounded-full blur-3xl"></div>
+      <div class="hero-circle-2 absolute bottom-20 right-10 w-80 h-80 bg-green-200/30 rounded-full blur-3xl"></div>
+
+      <div class="relative z-10 text-center px-6 max-w-3xl">
+        <!-- Rabbit emoji as hero visual -->
+        <div class="text-[8rem] leading-none mb-6 drop-shadow-lg animate-bounce" style="animation-duration: 3s;">
+          🐰
+        </div>
+        <h1 class="font-[Fredoka,sans-serif] text-6xl md:text-7xl font-bold text-amber-800 mb-4">
+          Hi, I'm Biscuit!
+        </h1>
+        <p class="hero-subtitle text-xl md:text-2xl text-stone-600 mb-8 leading-relaxed">
+          Professional napper, champion binkier, and full-time snack enthusiast.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#about"
+            class="cta-btn inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5"
+          >
+            Get to know me
+          </a>
+          <button
+            id="treat-btn"
+            class="relative inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 active:scale-95"
+          >
+            🥕 Treats: <span id="treat-count">0</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="font-[Fredoka,sans-serif] text-4xl font-bold text-amber-800 text-center mb-16">
+          About Biscuit
+        </h2>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <!-- Stats card -->
+          <div class="stats-card bg-gradient-to-br from-amber-50 to-green-50 rounded-3xl p-10 shadow-xl border border-amber-100">
+            <h3 class="font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800 mb-8">Stats</h3>
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <span class="text-4xl shrink-0">🎂</span>
+                <div>
+                  <p class="stat-label text-sm font-semibold text-stone-400 uppercase tracking-wide">Age</p>
+                  <p class="stat-value font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800">2 years old</p>
+                </div>
+              </div>
+              <hr class="border-amber-200/60" />
+              <div class="flex items-center gap-4">
+                <span class="text-4xl shrink-0">🥬</span>
+                <div>
+                  <p class="stat-label text-sm font-semibold text-stone-400 uppercase tracking-wide">Favorite Snack</p>
+                  <p class="stat-value font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800">Kale</p>
+                </div>
+              </div>
+              <hr class="border-amber-200/60" />
+              <div class="flex items-center gap-4">
+                <span class="text-4xl shrink-0">🧡</span>
+                <div>
+                  <p class="stat-label text-sm font-semibold text-stone-400 uppercase tracking-wide">Breed</p>
+                  <p class="stat-value font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800">Holland Lop</p>
+                </div>
+              </div>
+              <hr class="border-amber-200/60" />
+              <div class="flex items-center gap-4">
+                <span class="text-4xl shrink-0">💤</span>
+                <div>
+                  <p class="stat-label text-sm font-semibold text-stone-400 uppercase tracking-wide">Superpower</p>
+                  <p class="stat-value font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800">Napping</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="desc-card bg-white rounded-3xl p-10 shadow-xl border border-amber-100">
+            <h3 class="font-[Fredoka,sans-serif] text-2xl font-bold text-amber-800 mb-6">Meet Biscuit</h3>
+            <p class="text-lg text-stone-600 leading-relaxed mb-4">
+              Biscuit is a fluffy ball of curiosity who believes every cardboard box is a castle
+              and every cable is a chew toy. When not zooming around the living room at
+              impossible speeds, Biscuit can be found flopped on the coolest tile in the house.
+            </p>
+            <p class="text-lg text-stone-600 leading-relaxed mb-6">
+              Hobbies include rearranging hay into modern art, thumping dramatically at 3 AM,
+              and supervising all household activities from a safe distance of exactly two hops away.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <span class="tag-amber bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold">Flop master</span>
+              <span class="tag-green bg-green-100 text-green-800 px-4 py-1.5 rounded-full text-sm font-semibold">Binky king</span>
+              <span class="tag-amber bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold">Nose wiggler</span>
+              <span class="tag-green bg-green-100 text-green-800 px-4 py-1.5 rounded-full text-sm font-semibold">Hay connoisseur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-24 bg-gradient-to-b from-green-50 to-amber-50">
+      <div class="max-w-5xl mx-auto px-6">
+        <h2 class="font-[Fredoka,sans-serif] text-4xl font-bold text-amber-800 text-center mb-4">
+          Gallery
+        </h2>
+        <p class="text-center text-stone-500 mb-16">Biscuit's cutest moments, coming soon!</p>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          {[
+            { emoji: '📸', label: 'First binky' },
+            { emoji: '🌿', label: 'Garden explorer' },
+            { emoji: '😴', label: 'Nap champion' },
+            { emoji: '🥕', label: 'Snack time' },
+            { emoji: '🏰', label: 'Box castle' },
+            { emoji: '✨', label: 'Zoomies!' },
+          ].map((item) => (
+            <div class="gallery-card group aspect-square bg-white rounded-2xl border-2 border-dashed border-amber-200 flex flex-col items-center justify-center gap-3 hover:border-amber-400 hover:bg-amber-50 transition-all cursor-pointer hover:shadow-md hover:-translate-y-1">
+              <span class="text-5xl group-hover:scale-110 transition-transform">{item.emoji}</span>
+              <span class="text-sm font-semibold text-stone-400 group-hover:text-amber-700 transition-colors">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-amber-800 text-amber-100 py-10 text-center">
+      <div class="max-w-5xl mx-auto px-6">
+        <p class="font-[Fredoka,sans-serif] text-2xl font-bold mb-2">Biscuit</p>
+        <p class="text-amber-300 text-sm">Made with love (and banana chips)</p>
+      </div>
+    </footer>
+
+    <style>
+      @keyframes float-up {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-120px) scale(1.5);
+        }
+      }
+      .floating-carrot {
+        position: fixed;
+        font-size: 2rem;
+        pointer-events: none;
+        z-index: 100;
+        animation: float-up 1s ease-out forwards;
+      }
+
+      /* Night mode transitions */
+      body, body nav, body section, body footer, body div {
+        transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+      }
+
+      /* Night mode overrides */
+      body.night-mode { background-color: #0f172a; color: #cbd5e1; }
+      body.night-mode nav { background-color: rgba(15, 23, 42, 0.9); border-color: #1e3a5f; }
+      body.night-mode nav span.font-\[Fredoka\,sans-serif\] { color: #7dd3fc; }
+      body.night-mode nav a { color: #94a3b8; }
+      body.night-mode nav a:hover { color: #7dd3fc; }
+
+      /* Night toggle button */
+      body.night-mode #night-toggle { background-color: #1e3a5f; border-color: #2d4a6f; }
+
+      /* Hero */
+      body.night-mode .hero-bg { background: linear-gradient(to bottom right, #0c1929, #0f172a, #0c1929); }
+      body.night-mode .hero-circle-1 { background-color: rgba(59, 130, 246, 0.15); }
+      body.night-mode .hero-circle-2 { background-color: rgba(99, 102, 241, 0.15); }
+      body.night-mode h1 { color: #7dd3fc; }
+      body.night-mode .hero-subtitle { color: #94a3b8; }
+
+      /* Buttons */
+      body.night-mode .cta-btn { background-color: #1d4ed8; }
+      body.night-mode .cta-btn:hover { background-color: #2563eb; }
+      body.night-mode #treat-btn { background-color: #4338ca; }
+      body.night-mode #treat-btn:hover { background-color: #4f46e5; }
+
+      /* About */
+      body.night-mode #about { background-color: #1e293b; }
+      body.night-mode #about h2 { color: #7dd3fc; }
+      body.night-mode .stats-card { background: linear-gradient(to bottom right, #1e293b, #172033); border-color: #2d4a6f; }
+      body.night-mode .stats-card h3, body.night-mode .stats-card .stat-value { color: #7dd3fc; }
+      body.night-mode .stats-card .stat-label { color: #64748b; }
+      body.night-mode .stats-card hr { border-color: rgba(45, 74, 111, 0.6); }
+      body.night-mode .desc-card { background-color: #1e293b; border-color: #2d4a6f; }
+      body.night-mode .desc-card h3 { color: #7dd3fc; }
+      body.night-mode .desc-card p { color: #94a3b8; }
+      body.night-mode .tag-amber { background-color: #1e3a5f; color: #7dd3fc; }
+      body.night-mode .tag-green { background-color: #14332a; color: #6ee7b7; }
+
+      /* Gallery */
+      body.night-mode #gallery { background: linear-gradient(to bottom, #0f172a, #1e293b); }
+      body.night-mode #gallery h2 { color: #7dd3fc; }
+      body.night-mode #gallery p { color: #64748b; }
+      body.night-mode .gallery-card { background-color: #1e293b; border-color: #2d4a6f; }
+      body.night-mode .gallery-card:hover { border-color: #3b82f6; background-color: #172033; }
+      body.night-mode .gallery-card span:last-child { color: #64748b; }
+      body.night-mode .gallery-card:hover span:last-child { color: #7dd3fc; }
+
+      /* Footer */
+      body.night-mode footer { background-color: #020617; }
+      body.night-mode footer p:first-child { color: #7dd3fc; }
+      body.night-mode footer p:last-child { color: #475569; }
+    </style>
+
+    <script>
+      const btn = document.getElementById('treat-btn')!;
+      const countEl = document.getElementById('treat-count')!;
+      const nightToggle = document.getElementById('night-toggle')!;
+      let count = 0;
+      let nightMode = false;
+
+      btn.addEventListener('click', (e) => {
+        count++;
+        countEl.textContent = String(count);
+
+        const floater = document.createElement('span');
+        floater.textContent = nightMode ? '🌙' : '🥕';
+        floater.className = 'floating-carrot';
+        floater.style.left = `${e.clientX - 16}px`;
+        floater.style.top = `${e.clientY - 16}px`;
+        document.body.appendChild(floater);
+
+        floater.addEventListener('animationend', () => floater.remove());
+      });
+
+      nightToggle.addEventListener('click', () => {
+        nightMode = !nightMode;
+        document.body.classList.toggle('night-mode', nightMode);
+        nightToggle.textContent = nightMode ? '☀️' : '🌙';
+
+        // Swap treat button emoji
+        const btnText = btn.childNodes[0];
+        if (btnText && btnText.nodeType === Node.TEXT_NODE) {
+          btnText.textContent = nightMode ? '🌙 Treats: ' : '🥕 Treats: ';
+        }
+      });
+    </script>
+
+  </body>
+</html>
